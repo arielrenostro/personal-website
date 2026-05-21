@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ariel Adonai Souza — Desenvolvedor Especialista com quase 10 anos de experiência em sistemas de alta complexidade.">
+  <meta property="og:title" content="Ariel Adonai Souza">
+  <meta property="og:description" content="Tecnologia como meio, não como fim.">
+  <meta name="twitter:card" content="summary">
+  <title>Ariel Adonai Souza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:             #0a0f0d;
+      --text:           #cdd0cc;
+      --muted:          #4d5c54;
+      --muted-mid:      #5e7068;
+      --accent:         #00d084;
+      --accent-dim:     rgba(0, 208, 132, 0.07);
+      --accent-border:  rgba(0, 208, 132, 0.22);
+      --white:          #edf0ed;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Phosphor glow — top-left corner */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -25%;
+      left: -20%;
+      width: 65%;
+      height: 65%;
+      background: radial-gradient(ellipse, rgba(0, 208, 132, 0.045) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Noise grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─────────────────────────────
+       Card
+    ───────────────────────────── */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ─────────────────────────────
+       Avatar
+    ───────────────────────────── */
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 28px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 0ms;
+    }
+
+    /* Spinning accent ring */
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--accent) 100deg,
+        transparent 200deg
+      );
+      animation: spin 5s linear infinite;
+      opacity: 0.55;
+      z-index: 0;
+    }
+
+    /* Background-colored gap between ring and avatar */
+    .avatar-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 50%;
+      background: var(--bg);
+      z-index: 1;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-inner {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0c1a12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .avatar-initials {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -1px;
+      user-select: none;
+      position: absolute;
+    }
+
+    /* Photo — sits on top of initials when src is present */
+    #avatar {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* Hide image tag when src is empty */
+    #avatar:not([src]),
+    #avatar[src=''] {
+      display: none;
+    }
+
+    /* ─────────────────────────────
+       Name
+    ───────────────────────────── */
+    .name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(20px, 4.5vw, 26px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 80ms;
+    }
+
+    /* ─────────────────────────────
+       Subtitle
+    ───────────────────────────── */
+    .subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted-mid);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 160ms;
+    }
+
+    /* ─────────────────────────────
+       Divider
+    ───────────────────────────── */
+    .rule {
+      width: 36px;
+      height: 2px;
+      background: var(--accent);
+      border: none;
+      border-radius: 2px;
+      margin-bottom: 20px;
+      transform-origin: center;
+      animation: rule-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 240ms;
+    }
+
+    @keyframes rule-in {
+      from { opacity: 0; transform: scaleX(0); }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
+
+    /* ─────────────────────────────
+       Tagline
+    ───────────────────────────── */
+    .tagline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0.9;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 320ms;
+    }
+
+    /* ─────────────────────────────
+       Bio
+    ───────────────────────────── */
+    .bio {
+      font-size: 14px;
+      color: var(--muted-mid);
+      line-height: 1.85;
+      margin-bottom: 28px;
+      max-width: 430px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 400ms;
+    }
+
+    /* ─────────────────────────────
+       Tech chips
+    ───────────────────────────── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 32px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 480ms;
+    }
+
+    .chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: default;
+    }
+
+    .chip:hover {
+      background: rgba(0, 208, 132, 0.13);
+      border-color: rgba(0, 208, 132, 0.4);
+    }
+
+    /* ─────────────────────────────
+       CTA
+    ───────────────────────────── */
+    .cta {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 24px;
+      background: var(--accent);
+      color: #061008;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      margin-bottom: 42px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 560ms;
+    }
+
+    .cta:hover {
+      background: #1dffa0;
+      box-shadow: 0 6px 28px rgba(0, 208, 132, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* ─────────────────────────────
+       Footer
+    ───────────────────────────── */
+    footer {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 640ms;
+    }
+
+    /* ─────────────────────────────
+       Shared animation
+    ───────────────────────────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ─────────────────────────────
+       Language toggle
+    ───────────────────────────── */
+    .lang-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      z-index: 10;
+    }
+
+    .lang-toggle:hover {
+      background: rgba(0, 208, 132, 0.13);
+      border-color: rgba(0, 208, 132, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+
+    <!--
+      AVATAR
+      To add your photo: set src="./photo.jpg" (or any URL).
+      The "AA" initials show automatically when src is empty or the image fails to load.
+    -->
+    <div class="avatar-wrap">
+      <div class="avatar-inner">
+        <span class="avatar-initials">AA</span>
+        <img id="avatar" src="" alt="Ariel Adonai Souza" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <h1 class="name">Ariel Adonai Souza</h1>
+    <p class="subtitle">Desenvolvedor Especialista &middot; 10 anos de experiência</p>
+
+    <hr class="rule">
+
+    <p class="tagline">&ldquo;Tecnologia como meio, não como fim.&rdquo;</p>
+
+    <p class="bio">
+      Desenvolvedor com passagem por sistemas de alta complexidade &mdash; monitoramento
+      de trânsito em tempo real, plataformas de identidade de alta granularidade e adoção de
+      tecnologia dentro do maior banco privado da América Latina.
+      Do código à arquitetura, do deploy ao negócio.
+    </p>
+
+    <div class="chips" role="list" aria-label="Tecnologias">
+      <span class="chip" role="listitem">Java</span>
+      <span class="chip" role="listitem">Go</span>
+      <span class="chip" role="listitem">Python</span>
+      <span class="chip" role="listitem">Angular</span>
+      <span class="chip" role="listitem">AWS</span>
+      <span class="chip" role="listitem">IAM / OAuth2 / OIDC</span>
+      <span class="chip" role="listitem">Terraform</span>
+      <span class="chip" role="listitem">Docker</span>
+    </div>
+
+    <a class="cta"
+       href="https://www.linkedin.com/in/ariel-adonai-souza/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Ver perfil no LinkedIn &rarr;
+    </a>
+
+    <footer>&copy; 2026 Ariel Adonai Souza</footer>
+
+  </main>
+
+  <button class="lang-toggle" id="langToggle" aria-label="Switch to English">EN</button>
+
+  <script>
+    (function () {
+      var i18n = {
+        pt: {
+          htmlLang:    'pt-BR',
+          toggle:      'EN',
+          toggleLabel: 'Switch to English',
+          description: 'Ariel Adonai Souza — Desenvolvedor Especialista com quase 10 anos de experiência em sistemas de alta complexidade.',
+          subtitle:    'Desenvolvedor Especialista · 10 anos de experiência',
+          tagline:     '“Tecnologia como meio, não como fim.”',
+          bio:         'Desenvolvedor com passagem por sistemas de alta complexidade — monitoramento de trânsito em tempo real, plataformas de identidade de alta granularidade e adoção de tecnologia dentro do maior banco privado da América Latina. Do código à arquitetura, do deploy ao negócio.',
+          cta:         'Ver perfil no LinkedIn →',
+          chipsLabel:  'Tecnologias',
+        },
+        en: {
+          htmlLang:    'en',
+          toggle:      'PT',
+          toggleLabel: 'Mudar para Português',
+          description: 'Ariel Adonai Souza — Specialist Developer with nearly 10 years of experience in highly complex systems.',
+          subtitle:    'Specialist Developer · 10 years of experience',
+          tagline:     '“Technology as a means, not an end.”',
+          bio:         'Developer with experience in highly complex systems — real-time traffic monitoring, high-granularity identity platforms, and technology adoption within the largest private bank in Latin America. From code to architecture, from deploy to business.',
+          cta:         'View LinkedIn profile →',
+          chipsLabel:  'Technologies',
+        },
+      };
+
+      var btn       = document.getElementById('langToggle');
+      var metaDesc  = document.querySelector('meta[name="description"]');
+      var subtitleEl = document.querySelector('.subtitle');
+      var taglineEl  = document.querySelector('.tagline');
+      var bioEl      = document.querySelector('.bio');
+      var ctaEl      = document.querySelector('.cta');
+      var chipsEl    = document.querySelector('.chips');
+
+      var lang = localStorage.getItem('lang') || 'pt';
+
+      function apply(l) {
+        lang = l;
+        var t = i18n[l];
+        localStorage.setItem('lang', l);
+        document.documentElement.lang = t.htmlLang;
+        metaDesc.setAttribute('content', t.description);
+        subtitleEl.textContent = t.subtitle;
+        taglineEl.textContent  = t.tagline;
+        bioEl.textContent      = t.bio;
+        ctaEl.textContent      = t.cta;
+        chipsEl.setAttribute('aria-label', t.chipsLabel);
+        btn.textContent = t.toggle;
+        btn.setAttribute('aria-label', t.toggleLabel);
+      }
+
+      btn.addEventListener('click', function () {
+        apply(lang === 'pt' ? 'en' : 'pt');
+      });
+
+      apply(lang);
+    }());
+  </script>
+</body>
+</html>
